@@ -1,1 +1,1 @@
-le nom Lanterne n'est pas couvert par la licence
+The name Lanterne is not covered by the license.
