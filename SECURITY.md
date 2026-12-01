@@ -1,39 +1,39 @@
-# Politique de sécurité
+# Security Policy
 
-Lanterne lit des dépôts de code et travaille avec des clés API que l'utilisateur fournit lui-même (BYOK). La sécurité y est donc prise au sérieux.
+Lanterne reads code repositories and works with API keys that users provide themselves (BYOK). Security is taken seriously.
 
-## Signaler une vulnérabilité
+## Reporting a vulnerability
 
-**Ne publiez pas de faille dans une issue publique.**
+**Please do not report vulnerabilities in a public issue.**
 
-Utilisez le signalement privé de GitHub :
-[Signaler une vulnérabilité](https://github.com/PXLH3/Lantern/security/advisories/new)
-(onglet *Security* du dépôt, puis *Report a vulnerability*).
+Use GitHub's private reporting:
+[Report a vulnerability](https://github.com/PXLH3/Lantern/security/advisories/new)
+(the repository's *Security* tab, then *Report a vulnerability*).
 
-Indiquez, si possible :
-- la version de Lanterne, la version de Node et votre système ;
-- les étapes pour reproduire le problème ;
-- l'impact que vous constatez.
+If possible, include:
+- the Lanterne version, Node version and operating system;
+- steps to reproduce the problem;
+- the impact you observed.
 
-## Ce que vous pouvez attendre
+## What to expect
 
-Lanterne est maintenu par une seule personne. Objectifs, sans engagement contractuel :
-- accusé de réception sous 7 jours ;
-- première analyse sous 14 jours ;
-- correctif et publication d'un avis de sécurité une fois la faille confirmée, avec mention du signalement si vous le souhaitez.
+Lanterne is maintained by a single person. Targets, not contractual commitments:
+- acknowledgement within 7 days;
+- initial assessment within 14 days;
+- a fix and a published security advisory once the issue is confirmed, crediting you if you wish.
 
-## Versions prises en charge
+## Supported versions
 
-Seule la dernière version publiée reçoit des correctifs de sécurité.
+Only the latest published release receives security fixes.
 
-## Ce qui nous intéresse
+## In scope
 
-- fuite ou écriture de clés API dans le pack, les logs ou un fichier du dépôt analysé ;
-- exécution de commande ou écriture hors du dossier prévu (injection, traversée de chemin) lors du scan ou de la génération ;
-- envoi de données de l'utilisateur ailleurs que chez le fournisseur qu'il a choisi ;
-- compromission de la chaîne d'approvisionnement (dépendances, publication npm).
+- API keys leaked into, or written to, the generated pack, logs, or a file of the scanned repository;
+- command execution or writes outside the intended folder (injection, path traversal) during scanning or generation;
+- user data sent anywhere other than the provider the user chose;
+- supply-chain compromise (dependencies, npm publishing).
 
-## Hors périmètre
+## Out of scope
 
-- Les failles des agents de code ou des fournisseurs de modèles eux-mêmes (Claude Code, Cursor, OpenRouter, etc.) : à signaler à leurs éditeurs.
-- Les problèmes qui exigent déjà un accès complet à la machine de l'utilisateur.
+- Vulnerabilities in coding agents or model providers themselves (Claude Code, Cursor, OpenRouter, etc.): please report those to their vendors.
+- Issues that already require full access to the user's machine.
