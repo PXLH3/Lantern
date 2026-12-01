@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Tant qu'il n'y a pas de package-lock.json, le job passe sans rien exécuter.
+      - name: Vérifier la présence d'un projet Node
+        id: node
+        run: |
+          if [ -f package-lock.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "::notice::Pas de package-lock.json : CI ignorée"; fi
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.node.outputs.present == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances
+        if: steps.node.outputs.present == 'true'
+        run: npm ci --ignore-scripts
+
+      - name: Lint
+        if: steps.node.outputs.present == 'true'
+        run: npm run lint --if-present
+
+      - name: Typecheck
+        if: steps.node.outputs.present == 'true'
+        run: npm run typecheck --if-present
+
+      - name: Tests
+        if: steps.node.outputs.present == 'true'
+        run: npm test --if-present
+
+      - name: Build
+        if: steps.node.outputs.present == 'true'
+        run: npm run build --if-present
+
+      - name: Audit des dépendances
+        if: steps.node.outputs.present == 'true'
+        run: npm audit --omit=dev --audit-level=high
