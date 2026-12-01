@@ -1,1 +1,14 @@
+# Secrets (BYOK keys)
 .env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# OS / editors
+.DS_Store

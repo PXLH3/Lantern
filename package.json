@@ -1,0 +1,38 @@
+{
+  "name": "lanterne",
+  "version": "0.0.0",
+  "description": "Generate a context pack (rules, skills, config) that makes your coding agent cheaper and cleaner.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "lanterne": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@clack/prompts": "1.9.0",
+    "citty": "0.2.2",
+    "fast-glob": "3.3.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.5",
+    "eslint": "10.15.0",
+    "tsup": "9.0.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0",
+    "vitest": "5.1.0"
+  }
+}
